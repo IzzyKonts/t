@@ -1,0 +1,105 @@
+﻿<PolyusService>
+
+  <Mail>
+    <Server>smtp.polyus.com</Server>
+    <From>idb_event@polyus.com</From>
+  </Mail>
+
+  <XLSXReaderThreadsCount>4</XLSXReaderThreadsCount>
+
+  <WCFPolyusService>
+    <Address>http://localhost/PolyusServiceWCF_Тест</Address>
+  </WCFPolyusService>
+
+
+
+ <Process Name="CH_IAC" IsActive="0">
+    <Type>ETL</Type>
+    <PacketID>CH_IAC</PacketID>
+    <Timer>
+      <!-- Время первого запуска, в формате "дд.мм.гггг чч:мм:сс"-->
+      <StartTime>25.04.2026 09:01:00</StartTime>
+      <!-- Время между запусками, в формате "ччч:ммм:ссс"-->
+      <Period>1:::</Period>
+    </Timer>
+    <ThreadsCount>2</ThreadsCount>
+    <Mail>
+      <To>kontsovda@polyus.com,ChernyshkovPV@polyus.com,PustynnikovIV@polyus.com</To>
+    </Mail>
+  </Process>
+
+ <Process Name="Kandidat" IsActive="0">
+    <Type>CopyData</Type>
+    <DBConnection>
+      <Server>MOS-S-PBISQL01</Server>
+      <DB>AuditLogInfoDB</DB>
+    </DBConnection>
+    <PacketID>Kandidat</PacketID>
+    <Timer>
+      <!-- Время первого запуска, в формате "дд.мм.гггг чч:мм:сс"-->
+      <StartTime>25.04.2019 00:01:00</StartTime>
+      <!-- Время между запусками, в формате "ччч:ммм:ссс"-->
+      <Period>24::</Period>
+    </Timer>
+    <ThreadsCount>2</ThreadsCount>
+    <Mail>
+      <To>kontsovda@polyus.com,ChernyshkovPV@polyus.com,PustynnikovIV@polyus.com</To>
+    </Mail>
+  </Process>
+
+
+  <Process Name="Send Mail" IsActive="0">
+    <Type>DBScriptExecutor</Type>
+    <DBConnection>
+      <System>SQLServer</System>
+      <Server>MOS-S-PBIDEV01</Server>
+      <DB>_test</DB>
+    </DBConnection>
+    <Script>
+      [dbo].[SendMail]
+
+    </Script>
+    <Mail>
+      <To>kontsovda@polyus.com</To>
+    </Mail>
+  </Process>
+
+ <Process Name="Candidate" IsActive="0">
+    <Type>CopyData</Type>
+    <DBConnection>
+      <Server>MOS-S-PBISQL01</Server>
+      <DB>Candidate</DB>
+    </DBConnection>
+    <PacketID>Kandidat</PacketID>
+    <Timer>
+      <!-- Время первого запуска, в формате "дд.мм.гггг чч:мм:сс"-->
+      <StartTime>29.05.2026 01:30:00</StartTime>
+      <!-- Время между запусками, в формате "ччч:ммм:ссс"-->
+      <Period>24::</Period>
+    </Timer>
+    <ThreadsCount>2</ThreadsCount>
+    <Mail>
+      <To>PustynnikovIV@polyus.com</To>
+    </Mail>
+  </Process>
+
+ <Process Name="CH2MSSQL_MM_M03" IsActive="0">
+    <Type>CopyData</Type>
+    <DBConnection>
+      <Server>MOS-S-PBISQL01</Server>
+      <DB>Temp</DB>
+    </DBConnection>
+    <PacketID>CH2MSSQL</PacketID>
+    <Timer>
+      <!-- Время первого запуска, в формате "дд.мм.гггг чч:мм:сс"-->
+      <StartTime>29.05.2026 01:30:00</StartTime>
+      <!-- Время между запусками, в формате "ччч:ммм:ссс"-->
+      <Period>:5:</Period>
+    </Timer>
+    <ThreadsCount>2</ThreadsCount>
+    <_Mail>
+      <To>PChernyshkovPV@polyus.com</To>
+    </_Mail>
+  </Process>
+
+</PolyusService>
